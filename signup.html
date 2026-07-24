@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<script>
+const supabaseClient = supabase.createClient(
+    "https://yvenmizvmrwpuliioulr.supabase.co",
+    "sb_publishable_fJeOc1dT1n_OLzAQSZcA2w_EjtFb_FQ"
+);
+
+async function signUpNewUser() {
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: "Nimra.email@supabase.io",
+        password: "12345678",
+        options: {
+            emailRedirectTo: "https://example.com/welcome"
+        }
+    });
+
+    if (error) {
+        console.error(error);
+    } else {
+        console.log(data);
+    }
+}
+
+signUpNewUser();
+</script>
+
+</body>
+</html>
